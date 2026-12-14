@@ -29,7 +29,7 @@ from lab.strategies import STRATEGIES
 from lab import angel as AN
 
 ROOT = Path(__file__).resolve().parent
-PORT = int(os.environ.get("MARKETLAB_PORT", "8810"))
+PORT = int(os.environ.get("PORT", os.environ.get("MARKETLAB_PORT", "8810")))
 _C = {}
 
 
@@ -562,4 +562,4 @@ if __name__ == "__main__":
             if isinstance(sys.exc_info()[1], (ConnectionError, TimeoutError)):
                 return                      # a browser tab closed or reloaded: nothing to report
             super().handle_error(request, client_address)
-    Server(("127.0.0.1", PORT), Handler).serve_forever()
+    Server(("0.0.0.0", PORT), Handler).serve_forever()
