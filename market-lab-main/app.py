@@ -30,6 +30,10 @@ from lab import angel as AN
 
 ROOT = Path(__file__).resolve().parent
 PORT = int(os.environ.get("PORT", os.environ.get("MARKETLAB_PORT", "8810")))
+# Hosts allowed to change settings: this computer, plus any listed in ALLOWED_HOSTS
+# (comma-separated, e.g. ALLOWED_HOSTS=your-app.onrender.com when deployed on Render).
+ALLOWED_HOSTS = {"localhost", "127.0.0.1"} | {
+    h.strip().lower().split(":")[0] for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h.strip()}
 _C = {}
 
 
@@ -418,10 +422,10 @@ class Handler(SimpleHTTPRequestHandler):
     def _local(self):
         """Settings may be changed only by a page served from this computer (stops other websites from
         posting to it through your browser)."""
-        host = (self.headers.get("Host") or "").split(":")[0]
+        host = (self.headers.get("Host") or "").split(":")[0].lower()
         origin = self.headers.get("Origin")
-        ok_host = host in ("localhost", "127.0.0.1")
-        ok_origin = origin is None or urlparse(origin).hostname in ("localhost", "127.0.0.1")
+        ok_host = host in ALLOWED_HOSTS
+        ok_origin = origin is None or (urlparse(origin).hostname or "").lower() in ALLOWED_HOSTS
         return ok_host and ok_origin and self.headers.get("X-Requested-With") == "marketlab"
 
     def do_POST(self):
