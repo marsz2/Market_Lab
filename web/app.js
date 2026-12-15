@@ -1,3 +1,5 @@
+// Phase 1.2
+
 // Market Lab login (Supabase).
 // 1. Fill in the two values below from Supabase > Project Settings > API.
 // 2. Run supabase/login.sql once in the Supabase SQL Editor.
