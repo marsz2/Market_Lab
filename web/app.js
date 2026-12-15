@@ -1,8 +1,8 @@
 // Market Lab login (Supabase).
 // 1. Fill in the two values below from Supabase > Project Settings > API.
 // 2. Run supabase/login.sql once in the Supabase SQL Editor.
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://fqmpcasmjnjgasujrvti.supabase.co/";
+const SUPABASE_KEY = "sb_publishable__rK07zggTFxZj-iJge9htg_nO2GnlOs";
 
 // How long a login lasts on this browser before asking again.
 const SESSION_HOURS = 12;
