@@ -1,3 +1,6 @@
+    #V1
+
+
 """Market dashboard: Smart Money (every F&O stock and the three indices, live) on top and the
 Sector Map (sectors, the stocks inside, one stock up close) below, on one page.
 Run ./run.sh, then open http://localhost:8810.
